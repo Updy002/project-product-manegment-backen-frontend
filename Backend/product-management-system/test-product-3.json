@@ -1,0 +1,13 @@
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse with long battery life",
+  "price": 29.99,
+  "quantity": 100,
+  "category": "ELECTRONICS",
+  "supplier": {
+    "name": "Peripherals Co",
+    "contactEmail": "sales@peripherals.com",
+    "phone": "5551234567"
+  },
+  "tags": ["mouse", "wireless", "accessory"]
+}

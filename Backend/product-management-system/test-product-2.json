@@ -1,0 +1,13 @@
+{
+  "name": "Laptop Pro",
+  "description": "High-performance laptop for developers",
+  "price": 1299.99,
+  "quantity": 25,
+  "category": "ELECTRONICS",
+  "supplier": {
+    "name": "Tech Supplies Inc",
+    "contactEmail": "contact@techsupplies.com",
+    "phone": "9876543210"
+  },
+  "tags": ["laptop", "computer", "tech"]
+}

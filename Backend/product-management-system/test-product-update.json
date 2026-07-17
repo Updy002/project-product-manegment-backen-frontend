@@ -1,0 +1,13 @@
+{
+  "name": "Laptop Pro Updated",
+  "description": "High-performance laptop for developers - Updated model",
+  "price": 1199.99,
+  "quantity": 30,
+  "category": "ELECTRONICS",
+  "supplier": {
+    "name": "Tech Supplies Inc",
+    "contactEmail": "updated@techsupplies.com",
+    "phone": "9876543210"
+  },
+  "tags": ["laptop", "computer", "tech", "updated"]
+}
