@@ -1,0 +1,10 @@
+﻿Backend/target/
+Backend/.idea/
+Backend/*.iml
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+.vs/
+bin/
+obj/
+*.user
