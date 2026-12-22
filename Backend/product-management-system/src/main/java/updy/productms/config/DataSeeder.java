@@ -1,5 +1,6 @@
 package updy.productms.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -12,44 +13,43 @@ public class DataSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final boolean seedEnabled;
+    private final String adminPassword;
+    private final String userPassword;
 
-    public DataSeeder(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public DataSeeder(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            @Value("${app.seed.enabled:false}") boolean seedEnabled,
+            @Value("${app.seed.admin-password:}") String adminPassword,
+            @Value("${app.seed.user-password:}") String userPassword) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.seedEnabled = seedEnabled;
+        this.adminPassword = adminPassword;
+        this.userPassword = userPassword;
     }
 
     @Override
     public void run(String... args) {
-        userRepository.findByUsername("admin").ifPresentOrElse(
-            existingAdmin -> {
-                // Update existing admin user with proper BCrypt password
-                existingAdmin.setPassword(passwordEncoder.encode("admin123"));
-                userRepository.save(existingAdmin);
-            },
-            () -> {
-                // Create new admin user
-                userRepository.save(User.builder()
-                        .username("admin")
-                        .password(passwordEncoder.encode("admin123"))
-                        .role(Role.ADMIN)
-                        .build());
-            }
-        );
+        if (!seedEnabled) {
+            return;
+        }
 
-        userRepository.findByUsername("user").ifPresentOrElse(
-            existingUser -> {
-                // Update existing user with proper BCrypt password
-                existingUser.setPassword(passwordEncoder.encode("user123"));
-                userRepository.save(existingUser);
-            },
-            () -> {
-                // Create new user
-                userRepository.save(User.builder()
-                        .username("user")
-                        .password(passwordEncoder.encode("user123"))
-                        .role(Role.USER)
-                        .build());
-            }
-        );
+        if (!adminPassword.isBlank() && userRepository.findByUsername("admin").isEmpty()) {
+            userRepository.save(User.builder()
+                    .username("admin")
+                    .password(passwordEncoder.encode(adminPassword))
+                    .role(Role.ADMIN)
+                    .build());
+        }
+
+        if (!userPassword.isBlank() && userRepository.findByUsername("user").isEmpty()) {
+            userRepository.save(User.builder()
+                    .username("user")
+                    .password(passwordEncoder.encode(userPassword))
+                    .role(Role.USER)
+                    .build());
+        }
     }
 }

@@ -12,7 +12,6 @@ import java.util.List; // Waxaan u beddelay List halkii Collection ka
 
 @RestController
 @RequestMapping("/api/supplier-admin")
-@CrossOrigin(origins = "*")
 public class SupplierAdminController {
 
     private final SupplierService supplierService;
