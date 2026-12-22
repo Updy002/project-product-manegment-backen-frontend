@@ -47,6 +47,7 @@ function App() {
         } />
         
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Login initialMode="register" />} />
 
         {/* 2. Private/Admin/User Routes (With Sidebar) */}
         

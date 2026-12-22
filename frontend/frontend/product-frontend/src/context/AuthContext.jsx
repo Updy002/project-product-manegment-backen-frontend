@@ -36,13 +36,21 @@ export const AuthProvider = ({ children }) => {
     return authData;
   };
 
+  const register = async ({ username, password }) => {
+    const authData = await authService.register({ username, password });
+    if (authData?.token) {
+      setUser({ username: authData.username, role: authData.role });
+    }
+    return authData;
+  };
+
   const logout = () => {
     authService.logout();
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
