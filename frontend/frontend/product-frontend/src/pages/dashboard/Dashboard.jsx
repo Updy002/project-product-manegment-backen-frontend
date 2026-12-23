@@ -138,8 +138,8 @@ const Dashboard = () => {
           </a>
         </div>
 
-        <div className="overflow-hidden">
-          <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[600px] text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-100">
                 <th className="p-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Product</th>
