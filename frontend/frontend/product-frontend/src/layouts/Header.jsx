@@ -1,10 +1,10 @@
-import { Bell, Search, LogOut } from 'lucide-react';
+import { Bell, Search, LogOut, Menu } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import ConfirmDialog from '../components/ConfirmDialog';
 
-const Header = () => {
+const Header = ({ onMenuClick }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -19,37 +19,46 @@ const Header = () => {
   const firstLetter = username.charAt(0).toUpperCase();
 
   return (
-    <header className="h-20 bg-white border-b border-slate-100 flex items-center justify-between px-8 sticky top-0 z-10">
-      {/* Search Bar-ka yar ee Header-ka */}
-      <div className="relative w-96">
-        <Search className="absolute left-3 top-3 text-slate-400" size={18} />
-        <input 
-          type="text" 
-          placeholder="Search anything..." 
-          className="w-full pl-10 p-2.5 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-blue-500 text-sm"
-        />
+    <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 sm:h-20 sm:px-8">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+        >
+          <Menu size={22} />
+        </button>
+        <div className="relative hidden w-full max-w-sm sm:block">
+          <Search className="absolute left-3 top-3 text-slate-400" size={18} />
+          <input
+            type="text"
+            placeholder="Search anything..."
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 pl-10 text-sm outline-none focus:border-blue-500"
+          />
+        </div>
       </div>
 
-      {/* Notifications iyo Profile */}
-      <div className="flex items-center gap-6">
-        <button className="relative text-slate-500 hover:text-blue-600">
+      <div className="flex flex-shrink-0 items-center gap-2 sm:gap-6">
+        <button className="relative text-slate-500 hover:text-blue-600" aria-label="Notifications">
           <Bell size={22} />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+          <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500"></span>
         </button>
-        
-        <div className="flex items-center gap-3 border-l pl-6 border-slate-100">
-          <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-sm">
+
+        <div className="flex items-center gap-2 border-l border-slate-100 pl-3 sm:gap-3 sm:pl-6">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 font-bold text-white shadow-sm sm:h-10 sm:w-10">
             {firstLetter}
           </div>
-          <div className="hidden lg:block text-left">
-            <p className="text-sm font-bold text-slate-900 leading-tight">{username}</p>
+          <div className="hidden text-left md:block">
+            <p className="text-sm font-bold leading-tight text-slate-900">{username}</p>
             <p className="text-xs text-slate-500">{role}</p>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => setConfirmOpen(true)}
             title="Logout"
-            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all ml-2"
+            aria-label="Logout"
+            className="ml-1 rounded-xl p-2 text-slate-400 transition-all hover:bg-red-50 hover:text-red-600 sm:ml-2"
           >
             <LogOut size={18} />
           </button>

@@ -20,7 +20,7 @@ const Home = () => {
     <div className="w-full bg-white text-slate-900 selection:bg-purple-500 selection:text-white">
       
       {/* 1. HERO SECTION */}
-      <section id="home" className="relative min-h-screen flex items-center justify-center pt-24 bg-gradient-to-b from-slate-950 via-slate-900 to-white text-white px-6">
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 bg-gradient-to-b from-slate-950 via-slate-900 to-white text-white px-4 sm:px-6">
         {/* Background Glow Effect */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
@@ -40,7 +40,7 @@ const Home = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-black tracking-tight mb-8 leading-tight"
+            className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight mb-8 leading-tight"
           >
             Maamul Alaabtaada <br />
             <span className="bg-gradient-to-r from-blue-500 via-indigo-400 to-purple-500 bg-clip-text text-transparent">
@@ -75,12 +75,12 @@ const Home = () => {
 
 
      {/* 2. ABOUT SECTION */}
-    <section id="about" className="py-32 px-6 bg-slate-950 text-white overflow-hidden">
+    <section id="about" className="py-20 sm:py-32 px-4 sm:px-6 bg-slate-950 text-white overflow-hidden">
   <div className="max-w-6xl mx-auto">
     {/* Header-ka About */}
     <div className="mb-20">
       <h2 className="text-sm font-bold text-blue-500 uppercase tracking-[0.2em] mb-4">Waa maxay PMS Pro?</h2>
-      <h3 className="text-5xl md:text-7xl font-black tracking-tight leading-none">
+      <h3 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight leading-tight">
         Nidaamka beddelaya <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
           maamulka ganacsigaaga.
@@ -110,7 +110,7 @@ const Home = () => {
   </div>
 </section>
       {/* 3. PRODUCTS / SERVICES SECTION */}
-      <section id="products" className="py-32 px-6">
+      <section id="products" className="py-20 sm:py-32 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center mb-20">
           <motion.div variants={fadeInUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
             <span className="text-sm font-bold tracking-widest text-blue-600 uppercase block mb-3">Maxaan Qabanaa?</span>
@@ -147,7 +147,7 @@ const Home = () => {
       </section>
 
       {/* 4. CONTACT SECTION */}
-     <section id="contact" className="py-20 px-6 bg-slate-900 text-white">
+     <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 bg-slate-900 text-white">
   <div className="max-w-5xl mx-auto bg-gradient-to-br from-purple-900 to-slate-900 p-8 md:p-12 rounded-2xl shadow-xl">
     <div className="grid md:grid-cols-2 gap-12">
       {/* Contact Form */}
@@ -167,7 +167,7 @@ const Home = () => {
         <div className="space-y-6">
           <div>
             <p className="text-purple-400 text-sm">Email</p>
-            <p>sumayaupdyrizak@gmail.com</p>
+            <p className="break-words">sumayaupdyrizak@gmail.com</p>
           </div>
           <div>
             <p className="text-purple-400 text-sm">Phone</p>
