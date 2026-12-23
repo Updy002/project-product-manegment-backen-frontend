@@ -423,7 +423,7 @@ const ProductList = () => {
       {/* Table Section */}
       <div className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[760px] text-left border-collapse">
             <thead>
               <tr className="bg-slate-50/80 border-b border-slate-100">
                 {[
